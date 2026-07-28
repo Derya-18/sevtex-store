@@ -1,0 +1,43 @@
+/* Design system tokens shared by every route — centralised here in Phase 0 instead of being
+   redeclared identically in each of the 6 legacy pages' :root/html/body blocks. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cream: #F5F0E8;
+  --warm-white: #FAF8F4;
+  --sand: #E8DFD0;
+  --tan: #C9B99A;
+  --bark: #8B6F47;
+  --earth: #5C4A32;
+  --charcoal: #2C2420;
+  --rust: #B85C38;
+  --sage: #7A8C6E;
+  --success: #4A7C59;
+  --font-display: var(--font-display-raw), Georgia, serif;
+  --font-body: var(--font-body-raw), sans-serif;
+  --nav-h: 72px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--warm-white);
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  font-weight: 300;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}

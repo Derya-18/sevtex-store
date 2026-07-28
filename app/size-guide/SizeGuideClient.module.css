@@ -1,0 +1,153 @@
+
+.scope :global(*),
+.scope :global(*::before),
+.scope :global(*::after) { box-sizing: border-box; margin: 0; padding: 0; }
+
+.scope :global(.page-header) {
+  background: var(--charcoal); padding: 64px 48px 56px;
+  position: relative; overflow: hidden;
+}
+.scope :global(.page-header::before) {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 50% 80% at 85% 50%, rgba(139,111,71,0.18) 0%, transparent 60%);
+}
+.scope :global(.page-header::after) {
+  content: 'SIZE'; position: absolute; right: 40px; bottom: -20px;
+  font-family: var(--font-display); font-size: clamp(80px,14vw,160px);
+  font-weight: 300; font-style: italic; color: rgba(250,248,244,0.04);
+  line-height: 1; pointer-events: none; letter-spacing: -2px;
+}
+.scope :global(.header-inner) { position: relative; z-index: 1; max-width: 640px; }
+.scope :global(.header-eyebrow) { font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--tan); margin-bottom: 16px; }
+.scope :global(.header-title) { font-family: var(--font-display); font-size: clamp(40px,5vw,68px); font-weight: 300; color: var(--warm-white); line-height: 1.05; margin-bottom: 18px; }
+.scope :global(.header-title em) { font-style: italic; color: var(--tan); }
+.scope :global(.header-sub) { font-size: 14px; font-weight: 300; line-height: 1.8; color: rgba(250,248,244,0.6); max-width: 480px; }
+
+/* ── BREADCRUMB ── */
+.scope :global(.breadcrumb) { padding: 13px 48px; display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--tan); border-bottom: 1px solid var(--sand); background: var(--cream); }
+.scope :global(.breadcrumb a) { color: var(--bark); text-decoration: none; transition: color 0.2s; }
+.scope :global(.breadcrumb a:hover) { color: var(--charcoal); }
+.scope :global(.bc-sep) { font-size: 9px; opacity: 0.5; }
+
+/* ── MAIN LAYOUT ── */
+.scope :global(.page-layout) { display: grid; grid-template-columns: 240px 1fr; max-width: 1280px; margin: 0 auto; min-height: calc(100vh - 180px); }
+
+/* ── STICKY SIDEBAR NAV ── */
+.scope :global(.side-nav) { padding: 40px 28px; border-right: 1px solid var(--sand); position: sticky; top: 68px; height: calc(100vh - 68px); overflow-y: auto; }
+.scope :global(.side-nav-title) { font-size: 9px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--tan); margin-bottom: 16px; }
+.scope :global(.side-nav-links) { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.scope :global(.side-nav-links a) { display: block; padding: 9px 14px; font-size: 13px; color: var(--earth); text-decoration: none; transition: all 0.18s; border-left: 2px solid transparent; }
+.scope :global(.side-nav-links a:hover) { color: var(--charcoal); border-left-color: var(--tan); background: var(--cream); }
+.scope :global(.side-nav-links a.active) { color: var(--charcoal); border-left-color: var(--charcoal); font-weight: 500; }
+.scope :global(.side-tip) { margin-top: 32px; padding: 16px; background: var(--cream); border: 1px solid var(--sand); }
+.scope :global(.side-tip-title) { font-size: 11px; font-weight: 500; color: var(--bark); margin-bottom: 6px; letter-spacing: 0.06em; }
+.scope :global(.side-tip-body) { font-size: 11px; color: var(--earth); line-height: 1.6; }
+
+/* ── CONTENT AREA ── */
+.scope :global(.content) { padding: 48px 56px 80px 48px; }
+
+/* ── HOW TO MEASURE ── */
+.scope :global(.measure-section) { margin-bottom: 72px; }
+.scope :global(.section-eyebrow) { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--bark); margin-bottom: 12px; }
+.scope :global(.section-title) { font-family: var(--font-display); font-size: clamp(28px,3vw,40px); font-weight: 300; color: var(--charcoal); line-height: 1.1; margin-bottom: 32px; }
+.scope :global(.section-title em) { font-style: italic; color: var(--bark); }
+
+.scope :global(.measure-grid) { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 32px; }
+.scope :global(.measure-card) { background: var(--cream); border: 1px solid var(--sand); padding: 24px 20px; }
+.scope :global(.measure-icon) { width: 44px; height: 44px; margin-bottom: 16px; color: var(--bark); }
+.scope :global(.measure-name) { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--charcoal); margin-bottom: 8px; }
+.scope :global(.measure-desc) { font-size: 12px; font-weight: 300; line-height: 1.7; color: var(--earth); }
+
+/* ── UNIT TOGGLE ── */
+.scope :global(.unit-toggle) { display: inline-flex; border: 1px solid var(--sand); overflow: hidden; margin-bottom: 32px; }
+.scope :global(.unit-btn) { padding: 9px 24px; font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.2s; background: var(--cream); color: var(--tan); }
+.scope :global(.unit-btn.active) { background: var(--charcoal); color: var(--warm-white); }
+
+/* ── SIZE TABLES ── */
+.scope :global(.size-section) { margin-bottom: 64px; scroll-margin-top: 88px; }
+.scope :global(.size-section-header) { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--sand); }
+.scope :global(.size-section-title) { font-family: var(--font-display); font-size: 28px; font-weight: 300; color: var(--charcoal); }
+.scope :global(.size-section-title em) { font-style: italic; color: var(--bark); }
+.scope :global(.size-note) { font-size: 11px; color: var(--tan); font-style: italic; }
+
+/* Tab bar for garment sub-types */
+.scope :global(.tab-bar) { display: flex; gap: 0; margin-bottom: 24px; border-bottom: 1px solid var(--sand); }
+.scope :global(.tab) { padding: 10px 20px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tan); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.2s, border-color 0.2s; background: none; border-top: none; border-left: none; border-right: none; font-family: var(--font-body); }
+.scope :global(.tab:hover) { color: var(--charcoal); }
+.scope :global(.tab.active) { color: var(--charcoal); border-bottom-color: var(--charcoal); font-weight: 500; }
+
+.scope :global(.table-wrap) { overflow-x: auto; }
+.scope :global(.size-table) { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 500px; }
+.scope :global(.size-table thead tr) { background: var(--charcoal); }
+.scope :global(.size-table thead th) { padding: 12px 16px; font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tan); text-align: left; white-space: nowrap; }
+.scope :global(.size-table thead th:first-child) { color: var(--warm-white); }
+.scope :global(.size-table tbody tr) { border-bottom: 1px solid var(--sand); transition: background 0.15s; }
+.scope :global(.size-table tbody tr:last-child) { border-bottom: none; }
+.scope :global(.size-table tbody tr:hover) { background: var(--cream); }
+.scope :global(.size-table tbody td) { padding: 13px 16px; color: var(--earth); }
+.scope :global(.size-table tbody td:first-child) { font-weight: 500; color: var(--charcoal); font-size: 14px; }
+.scope :global(.size-table tbody tr.highlight) { background: rgba(139,111,71,0.06); }
+.scope :global(.size-table tbody tr.highlight td:first-child) { color: var(--bark); }
+.scope :global(.size-badge) { display: inline-block; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; padding: 2px 7px; margin-left: 6px; vertical-align: middle; }
+.scope :global(.badge-pop) { background: var(--cream); color: var(--bark); border: 1px solid var(--tan); }
+.scope :global(.badge-low) { background: rgba(184,92,56,0.1); color: var(--rust); border: 1px solid rgba(184,92,56,0.2); }
+
+/* Shoes conversion grid */
+.scope :global(.shoe-grid) { display: grid; grid-template-columns: repeat(7,1fr); gap: 1px; background: var(--sand); border: 1px solid var(--sand); margin-bottom: 16px; }
+.scope :global(.shoe-cell) { background: var(--warm-white); padding: 10px 8px; text-align: center; font-size: 12px; color: var(--earth); transition: background 0.15s; }
+.scope :global(.shoe-cell:hover) { background: var(--cream); }
+.scope :global(.shoe-header) { background: var(--charcoal); color: var(--tan); font-size: 9px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; padding: 10px 8px; text-align: center; }
+.scope :global(.shoe-size) { font-size: 14px; font-weight: 500; color: var(--charcoal); display: block; margin-bottom: 2px; }
+
+/* ── FIT GUIDE ── */
+.scope :global(.fit-section) { margin-bottom: 64px; scroll-margin-top: 88px; }
+.scope :global(.fit-grid) { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.scope :global(.fit-card) { border: 1px solid var(--sand); overflow: hidden; }
+.scope :global(.fit-visual) { height: 180px; position: relative; display: flex; align-items: center; justify-content: center; }
+.scope :global(.fit-slim) { background: linear-gradient(160deg, #D4C4AE, #8B6F47); }
+.scope :global(.fit-regular) { background: linear-gradient(160deg, #C8B8A8, #7A6A5A); }
+.scope :global(.fit-relaxed) { background: linear-gradient(160deg, #C0C8B8, #6A8060); }
+/* SVG figure silhouettes */
+.scope :global(.fit-figure) { position: relative; z-index: 1; }
+.scope :global(.fit-info) { padding: 20px; background: var(--cream); }
+.scope :global(.fit-name) { font-family: var(--font-display); font-size: 20px; font-weight: 400; color: var(--charcoal); margin-bottom: 6px; }
+.scope :global(.fit-desc) { font-size: 12px; font-weight: 300; line-height: 1.6; color: var(--earth); }
+.scope :global(.fit-tag) { display: inline-block; margin-top: 10px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bark); border-bottom: 1px solid var(--tan); padding-bottom: 2px; }
+
+/* ── TIPS ── */
+.scope :global(.tips-section) { background: var(--cream); border: 1px solid var(--sand); padding: 36px; margin-bottom: 64px; scroll-margin-top: 88px; }
+.scope :global(.tips-title) { font-family: var(--font-display); font-size: 24px; font-weight: 400; color: var(--charcoal); margin-bottom: 20px; }
+.scope :global(.tips-title em) { font-style: italic; color: var(--bark); }
+.scope :global(.tips-list) { display: flex; flex-direction: column; gap: 14px; }
+.scope :global(.tip-item) { display: flex; align-items: flex-start; gap: 14px; font-size: 13px; line-height: 1.7; color: var(--earth); }
+.scope :global(.tip-num) { width: 22px; height: 22px; border-radius: 50%; background: var(--charcoal); color: var(--warm-white); font-size: 10px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+
+/* ── STILL UNSURE CTA ── */
+.scope :global(.unsure-cta) { background: var(--charcoal); padding: 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 64px; }
+/*.unsure-text { }*/
+.scope :global(.unsure-title) { font-family: var(--font-display); font-size: 24px; font-weight: 300; color: var(--warm-white); margin-bottom: 6px; }
+.scope :global(.unsure-title em) { font-style: italic; color: var(--tan); }
+.scope :global(.unsure-sub) { font-size: 13px; color: rgba(250,248,244,0.55); }
+.scope :global(.btn-unsure) { padding: 13px 28px; background: var(--tan); color: var(--charcoal); font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.2s; white-space: nowrap; flex-shrink: 0; text-decoration: none; display: inline-block; }
+.scope :global(.btn-unsure:hover) { background: var(--bark); color: var(--warm-white); }
+
+/* ── REVEAL ── */
+.scope :global(.reveal) { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.scope :global(.reveal.visible) { opacity: 1; transform: translateY(0); }
+.scope :global(.d1) { transition-delay: 0.08s; } .scope :global(.d2) { transition-delay: 0.16s; } .scope :global(.d3) { transition-delay: 0.24s; } .scope :global(.d4) { transition-delay: 0.32s; } .scope :global(.d5) { transition-delay: 0.4s; } .scope :global(.d6) { transition-delay: 0.48s; }
+
+/* hidden table panels */
+.scope :global(.tab-panel) { display: none; }
+.scope :global(.tab-panel.active) { display: block; }
+
+@media (max-width: 960px) {
+  .scope :global(.page-header) { padding: 44px 20px 40px; }
+  .scope :global(.breadcrumb) { padding: 12px 20px; }
+  .scope :global(.page-layout) { grid-template-columns: 1fr; }
+  .scope :global(.side-nav) { display: none; }
+  .scope :global(.content) { padding: 32px 20px 60px; }
+  .scope :global(.measure-grid) { grid-template-columns: 1fr; gap: 10px; }
+  .scope :global(.fit-grid) { grid-template-columns: 1fr; }
+  .scope :global(.unsure-cta) { flex-direction: column; align-items: flex-start; }
+  .scope :global(.shoe-grid) { grid-template-columns: repeat(4,1fr); }
+}

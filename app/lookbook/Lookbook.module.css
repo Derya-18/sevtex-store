@@ -1,0 +1,110 @@
+.hero {
+  height: 60vh;
+  min-height: 400px;
+  background: linear-gradient(160deg, #2C2420 0%, #5C4A32 50%, #8B6F47 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 300;
+  color: var(--warm-white);
+  line-height: 1;
+}
+
+.heroTitle em { font-style: italic; color: var(--tan); }
+
+.heroSub {
+  font-size: 14px;
+  color: rgba(250, 248, 244, 0.6);
+  margin-top: 16px;
+}
+
+.section {
+  padding: 80px 48px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 300;
+  color: var(--charcoal);
+  margin-bottom: 40px;
+}
+.sectionTitle em { font-style: italic; color: var(--bark); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+}
+
+.cardBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .cardBg { transform: scale(1.05); }
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(44,36,32,0.7) 0%, transparent 50%);
+}
+
+.cardInfo {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: var(--warm-white);
+}
+
+.cardCat {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+.cardName {
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.bg-1  { background: linear-gradient(145deg,#D4C4AE,#A08060); }
+.bg-2  { background: linear-gradient(145deg,#C4B0A0,#7A6050); }
+.bg-3  { background: linear-gradient(145deg,#B8C4AA,#7A8C6E); }
+.bg-4  { background: linear-gradient(155deg,#C8B8A0,#8B6F47); }
+.bg-5  { background: linear-gradient(145deg,#D8C8B8,#B09070); }
+.bg-6  { background: linear-gradient(145deg,#C0B8D0,#7870A0); }
+.bg-7  { background: linear-gradient(155deg,#D0C0A8,#907860); }
+.bg-8  { background: linear-gradient(145deg,#B8C8C0,#688878); }
+.bg-9  { background: linear-gradient(145deg,#D4C0B0,#A08070); }
+.bg-10 { background: linear-gradient(155deg,#C8D0B8,#788860); }
+.bg-11 { background: linear-gradient(145deg,#D0C8B8,#988068); }
+.bg-12 { background: linear-gradient(145deg,#C0C8D4,#708090); }
+
+@media (max-width: 900px) {
+  .section { padding: 48px 20px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}

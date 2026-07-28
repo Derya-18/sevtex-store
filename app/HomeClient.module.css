@@ -1,0 +1,736 @@
+
+  .scope :global(*),
+.scope :global(*::before),
+.scope :global(*::after) { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  .scope::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ─── HERO ─── */
+  .scope :global(.hero) {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .scope :global(.hero-bg) {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(160deg, rgba(44,36,32,0.15) 0%, rgba(44,36,32,0.55) 100%),
+      linear-gradient(to bottom, transparent 40%, rgba(44,36,32,0.7) 100%);
+    z-index: 1;
+  }
+
+  /* Warm illustrated background using CSS shapes */
+  .scope :global(.hero-visual) {
+    position: absolute;
+    inset: 0;
+    background-color: #C4A882;
+    overflow: hidden;
+  }
+
+  .scope :global(.hero-visual::before) {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 65% 35%, #D4B896 0%, transparent 60%),
+      radial-gradient(ellipse 50% 70% at 20% 80%, #8B6F47 0%, transparent 55%),
+      radial-gradient(ellipse 60% 40% at 90% 90%, #5C4A32 0%, transparent 50%),
+      radial-gradient(ellipse 40% 50% at 10% 10%, #E8DFD0 0%, transparent 45%);
+  }
+
+  .scope :global(.hero-visual::after) {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 45%;
+    background: linear-gradient(to top, #2C2420 0%, transparent 100%);
+  }
+
+  /* Decorative geometric shapes for lifestyle feel */
+  .scope :global(.hero-shape-1) {
+    position: absolute;
+    top: 15%; right: 8%;
+    width: 320px; height: 420px;
+    border: 1px solid rgba(250,248,244,0.2);
+    border-radius: 160px 160px 0 0;
+    z-index: 1;
+    animation: fadeUp_Home 1.2s ease 0.3s both;
+  }
+
+  .scope :global(.hero-shape-2) {
+    position: absolute;
+    top: 20%; right: 11%;
+    width: 240px; height: 320px;
+    background: rgba(250,248,244,0.07);
+    border-radius: 120px 120px 0 0;
+    z-index: 1;
+    animation: fadeUp_Home 1.2s ease 0.5s both;
+  }
+
+  .scope :global(.hero-label) {
+    position: absolute;
+    top: 48px; right: 48px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(250,248,244,0.6);
+    z-index: 3;
+    writing-mode: vertical-rl;
+    animation: fadeIn_Home 1s ease 0.8s both;
+  }
+
+  .scope :global(.hero-content) {
+    position: relative;
+    z-index: 3;
+    padding: 0 48px 80px;
+    max-width: 720px;
+  }
+
+  .scope :global(.hero-eyebrow) {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--tan);
+    margin-bottom: 20px;
+    animation: fadeUp_Home 0.9s ease 0.2s both;
+  }
+
+  .scope :global(.hero-title) {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 8vw, 96px);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--warm-white);
+    margin-bottom: 28px;
+    animation: fadeUp_Home 0.9s ease 0.35s both;
+  }
+
+  .scope :global(.hero-title em) {
+    font-style: italic;
+    color: var(--tan);
+  }
+
+  .scope :global(.hero-sub) {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(250,248,244,0.75);
+    max-width: 420px;
+    margin-bottom: 40px;
+    animation: fadeUp_Home 0.9s ease 0.5s both;
+  }
+
+  .scope :global(.hero-actions) {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp_Home 0.9s ease 0.65s both;
+  }
+
+  .scope :global(.btn-primary) {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .scope :global(.btn-primary:hover) { background: var(--cream); transform: translateY(-1px); }
+
+  .scope :global(.btn-outline) {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--warm-white);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(250,248,244,0.4);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .scope :global(.btn-outline:hover) { border-color: rgba(250,248,244,0.8); background: rgba(250,248,244,0.08); }
+
+  /* ─── TICKER / MARQUEE ─── */
+  .scope :global(.ticker) {
+    background: var(--charcoal);
+    color: var(--tan);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .scope :global(.ticker-inner) {
+    display: inline-flex;
+    animation: marquee_Home 28s linear infinite;
+  }
+
+  .scope :global(.ticker-item) {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0 48px;
+  }
+
+  .scope :global(.ticker-sep) {
+    color: var(--bark);
+    margin: 0 4px;
+  }
+
+  @keyframes marquee_Home {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── CATEGORIES ─── */
+  .scope :global(.categories) {
+    padding: 96px 48px;
+    background: var(--warm-white);
+  }
+
+  .scope :global(.section-header) {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 56px;
+  }
+
+  .scope :global(.section-title) {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--charcoal);
+  }
+
+  .scope :global(.section-title em) { font-style: italic; color: var(--bark); }
+
+  .scope :global(.section-link) {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--bark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--tan);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .scope :global(.section-link:hover) { color: var(--earth); border-color: var(--earth); }
+
+  .scope :global(.cat-grid) {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 16px;
+    height: 580px;
+  }
+
+  .scope :global(.cat-card) {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+
+  .scope :global(.cat-card-bg) {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+
+  .scope :global(.cat-card:hover .cat-card-bg) { transform: scale(1.04); }
+
+  /* Warm illustrated placeholder backgrounds */
+  .scope :global(.cat-men .cat-card-bg) {
+    background:
+      linear-gradient(160deg, #8B6F47 0%, #5C4A32 50%, #2C2420 100%);
+  }
+  .scope :global(.cat-men .cat-card-bg::after) {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 55% 30%, #C9B99A 0%, transparent 55%);
+  }
+
+  .scope :global(.cat-women .cat-card-bg) {
+    background: linear-gradient(145deg, #C4A882 0%, #8B6F47 60%, #5C4A32 100%);
+  }
+  .scope :global(.cat-women .cat-card-bg::after) {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 40% 25%, #E8DFD0 0%, transparent 50%);
+  }
+
+  .scope :global(.cat-shoes .cat-card-bg) {
+    background: linear-gradient(135deg, #7A8C6E 0%, #5C6B52 50%, #3A4535 100%);
+  }
+  .scope :global(.cat-shoes .cat-card-bg::after) {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 60% 30%, #A8B89A 0%, transparent 55%);
+  }
+
+  .scope :global(.cat-overlay) {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(44,36,32,0.75) 0%, transparent 55%);
+    z-index: 1;
+    transition: opacity 0.4s;
+  }
+
+  .scope :global(.cat-card:hover .cat-overlay) { opacity: 0.85; }
+
+  .scope :global(.cat-content) {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 28px;
+    z-index: 2;
+  }
+
+  .scope :global(.cat-tag) {
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--tan);
+    margin-bottom: 8px;
+  }
+
+  .scope :global(.cat-name) {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 300;
+    color: var(--warm-white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .scope :global(.cat-cta) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm-white);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  .scope :global(.cat-card:hover .cat-cta) { opacity: 1; transform: translateY(0); }
+
+  /* ─── FEATURED PRODUCTS ─── */
+  .scope :global(.featured) {
+    padding: 96px 48px;
+    background: var(--cream);
+  }
+
+  .scope :global(.products-grid) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .scope :global(.product-card) {
+    cursor: pointer;
+  }
+
+  .scope :global(.product-img) {
+    aspect-ratio: 3/4;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+    border-radius: 1px;
+  }
+
+  .scope :global(.product-img-bg) {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+
+  .scope :global(.product-card:hover .product-img-bg) { transform: scale(1.05); }
+
+  /* Product placeholder colors — warm lifestyle palette */
+  .scope :global(.p1 .product-img-bg) { background: linear-gradient(145deg, #D4C4AE 0%, #A08060 100%); }
+  .scope :global(.p2 .product-img-bg) { background: linear-gradient(145deg, #C4B0A0 0%, #7A6050 100%); }
+  .scope :global(.p3 .product-img-bg) { background: linear-gradient(145deg, #B8C4AA 0%, #7A8C6E 100%); }
+  .scope :global(.p4 .product-img-bg) { background: linear-gradient(155deg, #C8B8A0 0%, #8B6F47 100%); }
+
+  .scope :global(.product-img-label) {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 15px;
+    color: rgba(250,248,244,0.5);
+    letter-spacing: 0.1em;
+    font-style: italic;
+    z-index: 1;
+  }
+
+  .scope :global(.product-badge) {
+    position: absolute;
+    top: 12px; left: 12px;
+    font-family: var(--font-body);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    z-index: 2;
+  }
+
+  .scope :global(.badge-new) { background: var(--charcoal); color: var(--warm-white); }
+  .scope :global(.badge-sale) { background: var(--rust); color: var(--warm-white); }
+
+  .scope :global(.product-wishlist) {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 32px; height: 32px;
+    background: rgba(250,248,244,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 2;
+    cursor: pointer;
+  }
+
+  .scope :global(.product-card:hover .product-wishlist) { opacity: 1; }
+
+  .scope :global(.product-add) {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 12px;
+    background: var(--charcoal);
+    color: var(--warm-white);
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-align: center;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+    z-index: 2;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+  }
+
+  .scope :global(.product-card:hover .product-add) { transform: translateY(0); }
+
+  .scope :global(.product-info) { padding: 0 2px; }
+
+  .scope :global(.product-category) {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bark);
+    margin-bottom: 6px;
+  }
+
+  .scope :global(.product-name) {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .scope :global(.product-price) {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--charcoal);
+  }
+
+  .scope :global(.price-old) {
+    text-decoration: line-through;
+    color: var(--tan);
+    font-size: 13px;
+  }
+
+  .scope :global(.price-sale) { color: var(--rust); }
+
+  .scope :global(.product-colors) {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .scope :global(.color-dot) {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .scope :global(.color-dot:hover),
+.scope :global(.color-dot.active) { border-color: var(--charcoal); }
+
+  /* ─── LIFESTYLE STRIP ─── */
+  .scope :global(.lifestyle) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 500px;
+  }
+
+  .scope :global(.lifestyle-text) {
+    background: var(--charcoal);
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .scope :global(.lifestyle-eyebrow) {
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--tan);
+    margin-bottom: 24px;
+  }
+
+  .scope :global(.lifestyle-title) {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--warm-white);
+    margin-bottom: 24px;
+  }
+
+  .scope :global(.lifestyle-title em) { font-style: italic; color: var(--tan); }
+
+  .scope :global(.lifestyle-body) {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(250,248,244,0.65);
+    max-width: 380px;
+    margin-bottom: 40px;
+  }
+
+  .scope :global(.lifestyle-visual) {
+    background: linear-gradient(135deg, #C9B99A 0%, #8B6F47 40%, #5C4A32 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scope :global(.lifestyle-visual::before) {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 30% 40%, #E8DFD0 0%, transparent 55%),
+      radial-gradient(ellipse 50% 70% at 75% 70%, #2C2420 0%, transparent 50%);
+  }
+
+  .scope :global(.lifestyle-visual::after) {
+    content: '';
+    position: absolute;
+    bottom: 48px; left: 48px;
+    font-family: var(--font-display);
+    font-size: 72px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(250,248,244,0.12);
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+
+  .scope :global(.lifestyle-quote) {
+    position: absolute;
+    bottom: 48px; left: 48px;
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(250,248,244,0.18);
+    line-height: 1;
+    z-index: 1;
+  }
+
+  /* ─── VALUES STRIP ─── */
+  .scope :global(.values) {
+    padding: 64px 48px;
+    background: var(--sand);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+
+  .scope :global(.value-item) {
+    text-align: center;
+  }
+
+  .scope :global(.value-icon) {
+    width: 40px; height: 40px;
+    margin: 0 auto 20px;
+    color: var(--bark);
+  }
+
+  .scope :global(.value-title) {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 10px;
+  }
+
+  .scope :global(.value-text) {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--earth);
+    max-width: 220px;
+    margin: 0 auto;
+  }
+
+  /* ─── NEWSLETTER ─── */
+  .scope :global(.newsletter) {
+    padding: 96px 48px;
+    background: var(--warm-white);
+    text-align: center;
+  }
+
+  .scope :global(.newsletter-eyebrow) {
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--bark);
+    margin-bottom: 20px;
+  }
+
+  .scope :global(.newsletter-title) {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 300;
+    color: var(--charcoal);
+    margin-bottom: 16px;
+  }
+
+  .scope :global(.newsletter-title em) { font-style: italic; }
+
+  .scope :global(.newsletter-sub) {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--bark);
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  .scope :global(.newsletter-form) {
+    display: flex;
+    gap: 0;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .scope :global(.newsletter-input) {
+    flex: 1;
+    padding: 14px 20px;
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    border-right: none;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .scope :global(.newsletter-input:focus) { border-color: var(--tan); }
+  .scope :global(.newsletter-input::placeholder) { color: var(--tan); }
+
+  .scope :global(.newsletter-btn) {
+    padding: 14px 28px;
+    background: var(--charcoal);
+    color: var(--warm-white);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .scope :global(.newsletter-btn:hover) { background: var(--earth); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp_Home {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn_Home {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .scope :global(.reveal) {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .scope :global(.reveal.visible) {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .scope :global(.reveal-delay-1) { transition-delay: 0.1s; }
+  .scope :global(.reveal-delay-2) { transition-delay: 0.2s; }
+  .scope :global(.reveal-delay-3) { transition-delay: 0.3s; }
+  .scope :global(.reveal-delay-4) { transition-delay: 0.4s; }

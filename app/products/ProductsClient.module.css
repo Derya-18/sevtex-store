@@ -1,0 +1,145 @@
+
+.scope :global(*),
+.scope :global(*::before),
+.scope :global(*::after) { box-sizing: border-box; margin: 0; padding: 0; }
+.scope :global(.listing-hero) { background: var(--charcoal); padding: 52px 48px 44px; display: flex; align-items: flex-end; justify-content: space-between; position: relative; overflow: hidden; }
+.scope :global(.listing-hero::before) { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 100% at 80% 50%, rgba(139,111,71,0.18) 0%, transparent 65%); }
+.scope :global(.hero-left) { position: relative; z-index: 1; }
+.scope :global(.hero-eyebrow) { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--tan); margin-bottom: 12px; }
+.scope :global(.hero-title) { font-family: var(--font-display); font-size: clamp(38px,5vw,62px); font-weight: 300; color: var(--warm-white); line-height: 1.05; }
+.scope :global(.hero-title em) { font-style: italic; color: var(--tan); }
+.scope :global(.hero-right) { position: relative; z-index: 1; text-align: right; }
+.scope :global(.hero-count) { font-family: var(--font-display); font-size: 72px; font-weight: 300; color: rgba(250,248,244,0.08); line-height: 1; }
+.scope :global(.hero-count-label) { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--bark); margin-top: -8px; }
+
+.scope :global(.active-bar) { background: var(--cream); border-bottom: 1px solid var(--sand); padding: 10px 48px; display: none; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 48px; }
+.scope :global(.active-bar.visible) { display: flex; }
+.scope :global(.active-bar-label) { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--bark); margin-right: 4px; flex-shrink: 0; }
+.scope :global(.filter-pill) { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; background: var(--charcoal); color: var(--warm-white); font-size: 11px; letter-spacing: 0.06em; border-radius: 20px; cursor: pointer; transition: background 0.2s; border: none; font-family: var(--font-body); }
+.scope :global(.filter-pill:hover) { background: var(--rust); }
+.scope :global(.clear-all) { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rust); cursor: pointer; margin-left: auto; transition: opacity 0.2s; border: none; background: none; font-family: var(--font-body); }
+.scope :global(.clear-all:hover) { opacity: 0.7; }
+
+.scope :global(.main) { display: flex; align-items: flex-start; }
+
+.scope :global(.sidebar) { width: 272px; flex-shrink: 0; border-right: 1px solid var(--sand); padding: 36px 28px; position: sticky; top: 68px; height: calc(100vh - 68px); overflow-y: auto; }
+.scope :global(.sidebar::-webkit-scrollbar) { width: 3px; } .scope :global(.sidebar::-webkit-scrollbar-thumb) { background: var(--sand); border-radius: 2px; }
+
+.scope :global(.filter-block) { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--sand); }
+.scope :global(.filter-block:last-child) { border-bottom: none; margin-bottom: 0; }
+.scope :global(.filter-title) { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bark); margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; }
+.scope :global(.filter-title svg) { transition: transform 0.25s; color: var(--tan); }
+.scope :global(.filter-title.open svg) { transform: rotate(180deg); }
+.scope :global(.filter-body) { overflow: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; opacity: 1; }
+.scope :global(.filter-body.closed) { max-height: 0 !important; opacity: 0; }
+
+.scope :global(.sort-select) { width: 100%; padding: 10px 14px; background: var(--cream); border: 1px solid var(--sand); font-family: var(--font-body); font-size: 12px; font-weight: 300; color: var(--charcoal); outline: none; appearance: none; -webkit-appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23C9B99A' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; border-radius: 0; }
+
+.scope :global(.cat-pills) { display: flex; flex-direction: column; gap: 7px; }
+.scope :global(.cat-pill) { display: flex; align-items: center; justify-content: space-between; padding: 9px 13px; border: 1px solid var(--sand); background: var(--cream); cursor: pointer; transition: all 0.18s; font-size: 13px; color: var(--charcoal); }
+.scope :global(.cat-pill:hover) { border-color: var(--tan); }
+.scope :global(.cat-pill.active) { border-color: var(--charcoal); background: var(--charcoal); color: var(--warm-white); }
+.scope :global(.cat-count) { font-size: 10px; opacity: 0.45; }
+
+.scope :global(.size-grid) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 12px; }
+.scope :global(.size-sub) { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--tan); margin-bottom: 7px; margin-top: 10px; }
+.scope :global(.size-btn) { padding: 7px 4px; border: 1px solid var(--sand); background: var(--cream); font-family: var(--font-body); font-size: 11px; color: var(--charcoal); cursor: pointer; text-align: center; transition: all 0.15s; }
+.scope :global(.size-btn:hover) { border-color: var(--tan); }
+.scope :global(.size-btn.active) { border-color: var(--charcoal); background: var(--charcoal); color: var(--warm-white); }
+
+.scope :global(.color-grid) { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 4px; }
+.scope :global(.cswatch) { width: 26px; height: 26px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: border-color 0.15s, transform 0.15s; position: relative; }
+.scope :global(.cswatch:hover) { transform: scale(1.12); }
+.scope :global(.cswatch.active) { border-color: var(--charcoal); }
+.scope :global(.cswatch.light-swatch) { border-color: var(--sand); }
+.scope :global(.cswatch.light-swatch.active) { border-color: var(--charcoal); }
+
+.scope :global(.price-header) { display: flex; justify-content: space-between; font-size: 12px; color: var(--earth); margin-bottom: 16px; }
+.scope :global(.slider-wrap) { position: relative; height: 20px; margin-bottom: 4px; }
+.scope :global(.slider-track) { position: absolute; top: 8px; left: 0; right: 0; height: 3px; background: var(--sand); border-radius: 2px; }
+.scope :global(.slider-fill) { position: absolute; top: 8px; height: 3px; background: var(--bark); border-radius: 2px; }
+.scope :global(.price-slider) { position: absolute; width: 100%; top: 0; left: 0; height: 20px; opacity: 0; cursor: pointer; margin: 0; z-index: 2; }
+.scope :global(.price-slider::-webkit-slider-thumb) { -webkit-appearance: none; width: 18px; height: 18px; }
+
+.scope :global(.products-area) { flex: 1; padding: 32px 40px 60px; }
+.scope :global(.toolbar) { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--sand); }
+.scope :global(.results-count) { font-size: 13px; color: var(--bark); }
+.scope :global(.results-count strong) { color: var(--charcoal); font-weight: 500; }
+.scope :global(.view-toggle) { display: flex; gap: 5px; }
+.scope :global(.view-btn) { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--sand); background: var(--cream); cursor: pointer; transition: all 0.18s; color: var(--tan); }
+.scope :global(.view-btn.active) { border-color: var(--charcoal); background: var(--charcoal); color: var(--warm-white); }
+
+.scope :global(.products-grid) { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px 20px; }
+.scope :global(.products-grid.g2) { grid-template-columns: repeat(2,1fr); }
+.scope :global(.products-grid.glist) { grid-template-columns: 1fr; }
+.scope :global(.products-grid.glist .product-card) { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--sand); }
+.scope :global(.products-grid.glist .product-img) { margin-bottom: 0; }
+.scope :global(.products-grid.glist .product-desc-text) { display: block; }
+.scope :global(.products-grid.glist .product-info) { display: flex; flex-direction: column; justify-content: center; padding: 16px 0; }
+.scope :global(.products-grid.glist .product-name) { font-size: 22px; margin-bottom: 10px; }
+
+.scope :global(.product-card) { cursor: pointer; animation: fadeUp_Products 0.4s ease both; }
+.scope :global(.product-card:hover .product-img-bg) { transform: scale(1.05); }
+.scope :global(.product-card:hover .p-add) { transform: translateY(0); }
+.scope :global(.product-card:hover .p-wish) { opacity: 1; }
+
+.scope :global(.product-img) { aspect-ratio: 3/4; position: relative; overflow: hidden; margin-bottom: 14px; border-radius: 1px; }
+.scope :global(.product-img-bg) { position: absolute; inset: 0; transition: transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94); }
+.scope :global(.p-badge) { position: absolute; top: 10px; left: 10px; font-size: 9px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; padding: 3px 9px; z-index: 2; }
+.scope :global(.bn) { background: var(--charcoal); color: var(--warm-white); }
+.scope :global(.bs) { background: var(--rust); color: var(--warm-white); }
+.scope :global(.bl) { background: var(--sage); color: var(--warm-white); }
+.scope :global(.p-wish) { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; background: rgba(250,248,244,0.92); border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; z-index: 2; cursor: pointer; border: none; }
+.scope :global(.p-add) { position: absolute; bottom: 0; left: 0; right: 0; padding: 11px; background: var(--charcoal); color: var(--warm-white); font-family: var(--font-body); font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94); z-index: 2; cursor: pointer; border: none; width: 100%; }
+
+.scope :global(.product-info) { padding: 0 2px; }
+.scope :global(.product-cat) { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bark); margin-bottom: 5px; }
+.scope :global(.product-name) { font-family: var(--font-display); font-size: 17px; font-weight: 400; color: var(--charcoal); margin-bottom: 7px; line-height: 1.2; }
+.scope :global(.product-price) { display: flex; gap: 8px; align-items: baseline; font-size: 14px; font-weight: 400; color: var(--charcoal); margin-bottom: 9px; }
+.scope :global(.p-old) { text-decoration: line-through; color: var(--tan); font-size: 12px; }
+.scope :global(.p-sale) { color: var(--rust); }
+.scope :global(.product-desc-text) { display: none; font-size: 13px; color: var(--earth); line-height: 1.7; margin-bottom: 14px; max-width: 480px; }
+.scope :global(.pdots) { display: flex; gap: 5px; }
+.scope :global(.pdot) { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid transparent; cursor: pointer; transition: border-color 0.15s; }
+.scope :global(.pdot.active),
+.scope :global(.pdot:hover) { border-color: var(--charcoal); }
+.scope :global(.pdot-light) { border-color: var(--sand); }
+.scope :global(.pdot-light.active) { border-color: var(--charcoal); }
+
+.scope :global(.no-results) { text-align: center; padding: 80px 0; }
+.scope :global(.no-results-title) { font-family: var(--font-display); font-size: 32px; font-style: italic; color: var(--tan); margin-bottom: 10px; }
+.scope :global(.no-results-sub) { font-size: 13px; color: var(--bark); }
+
+.scope :global(.load-more-wrap) { text-align: center; margin-top: 48px; }
+.scope :global(.btn-load) { padding: 14px 48px; border: 1px solid var(--sand); background: var(--cream); font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--charcoal); cursor: pointer; transition: all 0.2s; }
+.scope :global(.btn-load:hover) { background: var(--charcoal); color: var(--warm-white); border-color: var(--charcoal); }
+
+.scope :global(.bg-1)  { background: linear-gradient(145deg,#D4C4AE,#A08060); }
+.scope :global(.bg-2)  { background: linear-gradient(145deg,#C4B0A0,#7A6050); }
+.scope :global(.bg-3)  { background: linear-gradient(145deg,#B8C4AA,#7A8C6E); }
+.scope :global(.bg-4)  { background: linear-gradient(155deg,#C8B8A0,#8B6F47); }
+.scope :global(.bg-5)  { background: linear-gradient(145deg,#D8C8B8,#B09070); }
+.scope :global(.bg-6)  { background: linear-gradient(145deg,#C0B8D0,#7870A0); }
+.scope :global(.bg-7)  { background: linear-gradient(155deg,#D0C0A8,#907860); }
+.scope :global(.bg-8)  { background: linear-gradient(145deg,#B8C8C0,#688878); }
+.scope :global(.bg-9)  { background: linear-gradient(145deg,#D4C0B0,#A08070); }
+.scope :global(.bg-10) { background: linear-gradient(155deg,#C8D0B8,#788860); }
+.scope :global(.bg-11) { background: linear-gradient(145deg,#D0C8B8,#988068); }
+.scope :global(.bg-12) { background: linear-gradient(145deg,#C0C8D4,#708090); }
+
+@keyframes fadeUp_Products { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+.scope :global(.sidebar-overlay) { display: none; position: fixed; inset: 0; background: rgba(44,36,32,0.45); z-index: 150; }
+.scope :global(.sidebar-overlay.on) { display: block; }
+.scope :global(.mob-filter-btn) { display: none; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid var(--sand); background: var(--cream); font-family: var(--font-body); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--charcoal); cursor: pointer; }
+
+@media (max-width: 900px) {
+  .scope :global(.listing-hero) { padding: 32px 20px 24px; }
+  .scope :global(.sidebar) { position: fixed; left: -280px; top: 0; height: 100vh; z-index: 160; background: var(--warm-white); transition: left 0.3s cubic-bezier(0.25,0.46,0.45,0.94); box-shadow: none; }
+  .scope :global(.sidebar.open) { left: 0; box-shadow: 4px 0 20px rgba(44,36,32,0.15); }
+  .scope :global(.mob-filter-btn) { display: flex; }
+  .scope :global(.mob-bar) { padding: 12px 20px; border-bottom: 1px solid var(--sand); }
+  .scope :global(.products-area) { padding: 20px 20px 48px; }
+  .scope :global(.products-grid) { grid-template-columns: repeat(2,1fr); }
+  .scope :global(.active-bar) { padding: 10px 20px; }
+}

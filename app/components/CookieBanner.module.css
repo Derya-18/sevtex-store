@@ -1,0 +1,60 @@
+.banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  background: var(--charcoal);
+  color: rgba(250, 248, 244, 0.85);
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.text {
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 640px;
+}
+
+.text a {
+  color: var(--tan);
+  text-decoration: underline;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.reject, .accept {
+  padding: 11px 20px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+}
+
+.reject {
+  background: none;
+  border: 1px solid rgba(250, 248, 244, 0.3);
+  color: rgba(250, 248, 244, 0.85);
+}
+
+.accept {
+  background: var(--tan);
+  color: var(--charcoal);
+}
+
+@media (max-width: 700px) {
+  .banner { padding: 16px 20px; flex-direction: column; align-items: stretch; }
+  .actions { justify-content: stretch; }
+  .reject, .accept { flex: 1; }
+}
